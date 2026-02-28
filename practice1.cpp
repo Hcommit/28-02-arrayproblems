@@ -1,0 +1,35 @@
+// find the number of pairs of array whose sum is a given number x
+#include<iostream>
+#include<vector>
+using namespace std;
+
+int main(){
+
+    int n;
+    cout<<"Enter the number of elements in array - "<<endl;
+    cin>>n;
+
+    vector<int> arr(n);
+
+    cout<<"Enter "<<n<<" array numbers - "<<endl;
+    for(int k = 0; k < n; k++){
+        cin >> arr[k];
+    }
+
+    int x, count = 0;
+    cout<<"Enter sum of array you want to be - "<<endl;
+    cin>>x;
+
+    for(int i = n - 1; i >= 0; i--){
+        for(int j = 0; j < i; j++){
+            if(arr[i] + arr[j] == x){
+                count++;
+                cout<<"Pair "<<count<<": "<<arr[j]<<" , "<<arr[i]<<endl;
+            }
+        }
+    }
+
+    cout<<"The total pairs that are equal to "<<x<<" are "<<count<<endl;
+
+    return 0;
+}
